@@ -153,9 +153,13 @@ export const ShowcasePage: React.FC = () => {
         ) : filteredProjects.length === 0 ? (
           <div className="rounded-3xl bg-white border border-purple-100 p-16 text-center max-w-lg mx-auto shadow-sm">
             <Layers className="w-10 h-10 text-purple-600 mx-auto mb-4" />
-            <h3 className="text-lg font-black font-display text-slate-950 mb-2">No systems found</h3>
+            <h3 className="text-lg font-black font-display text-slate-950 mb-2">
+              {projects.length === 0 ? 'No Projects Published Yet' : 'No systems found'}
+            </h3>
             <p className="text-slate-800 text-xs font-mono font-semibold">
-              Try adjusting your category filter or search query.
+              {projects.length === 0
+                ? 'Projects added from the Admin Dashboard will appear here.'
+                : 'Try adjusting your category filter or search query.'}
             </p>
           </div>
         ) : (

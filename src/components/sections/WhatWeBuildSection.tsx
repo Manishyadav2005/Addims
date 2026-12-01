@@ -6,6 +6,9 @@ import {
   UtensilsCrossed,
   Bot,
   Globe,
+  Plane,
+  TrendingUp,
+  Palette,
   Boxes,
 } from 'lucide-react';
 
@@ -120,6 +123,51 @@ const SOLUTIONS: SolutionCard[] = [
     borderColor: 'border-2 border-amber-400 hover:border-amber-600',
     ctaColor: 'text-blue-600 hover:text-blue-700',
   },
+  {
+    id: 'ota-hospitality-growth',
+    icon: Plane,
+    title: 'OTA & HOSPITALITY GROWTH',
+    desc: 'Helping hotels and hospitality businesses expand their online reach through OTA registrations, optimized property listings and booking channel management.',
+    tags: ['OTA REGISTRATION', 'PROPERTY LISTINGS', 'CHANNEL MANAGEMENT', 'BOOKING GROWTH'],
+    ctaText: 'LEARN MORE →',
+    iconBg: 'bg-teal-100',
+    iconColor: 'text-teal-600',
+    tagBg: 'bg-teal-50',
+    tagText: 'text-teal-700',
+    tagBorder: 'border-teal-100',
+    borderColor: 'border-2 border-teal-400 hover:border-teal-600',
+    ctaColor: 'text-blue-600 hover:text-blue-700',
+  },
+  {
+    id: 'digital-growth-online-management',
+    icon: TrendingUp,
+    title: 'DIGITAL GROWTH & ONLINE MANAGEMENT',
+    desc: 'Strengthen your digital presence through professional business profile management, social media management, local visibility and online reputation solutions.',
+    tags: ['GOOGLE BUSINESS', 'SOCIAL MEDIA', 'LOCAL SEO', 'REPUTATION MANAGEMENT'],
+    ctaText: 'LEARN MORE →',
+    iconBg: 'bg-indigo-100',
+    iconColor: 'text-indigo-600',
+    tagBg: 'bg-indigo-50',
+    tagText: 'text-indigo-600',
+    tagBorder: 'border-indigo-100',
+    borderColor: 'border-2 border-indigo-400 hover:border-indigo-600',
+    ctaColor: 'text-blue-600 hover:text-blue-700',
+  },
+  {
+    id: 'branding-creative-solutions',
+    icon: Palette,
+    title: 'BRANDING & CREATIVE SOLUTIONS',
+    desc: 'Build a distinctive brand identity through strategic design, engaging visual content and professional marketing creatives.',
+    tags: ['BRAND IDENTITY', 'GRAPHIC DESIGN', 'CONTENT CREATION', 'MARKETING CREATIVES'],
+    ctaText: 'LEARN MORE →',
+    iconBg: 'bg-pink-100',
+    iconColor: 'text-pink-600',
+    tagBg: 'bg-pink-50',
+    tagText: 'text-pink-600',
+    tagBorder: 'border-pink-100',
+    borderColor: 'border-2 border-pink-400 hover:border-pink-600',
+    ctaColor: 'text-blue-600 hover:text-blue-700',
+  },
 ];
 
 export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({ onSelectCategory }) => {
@@ -174,7 +222,7 @@ export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({ onSelect
         <div className="w-14 sm:w-16 h-[2px] mx-auto mt-3 bg-gradient-to-r from-transparent via-purple-500 to-transparent rounded-full shadow-[0_0_12px_rgba(168,85,247,0.5)]" />
       </div>
 
-      {/* --- EXACT REFERENCE STYLE 6 CARDS GRID --- */}
+      {/* --- 9 CARDS (3x3) SERVICES GRID --- */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-8">
         {SOLUTIONS.map((sol) => {
           const Icon = sol.icon;

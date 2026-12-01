@@ -7,6 +7,8 @@ import { WhatWeBuildSection } from './components/sections/WhatWeBuildSection';
 import { BuiltByAddimsSection } from './components/sections/BuiltByAddimsSection';
 import { AboutAddimsSection } from './components/sections/AboutAddimsSection';
 import { FounderSection } from './components/sections/FounderSection';
+import { OurTeamSection } from './components/sections/OurTeamSection';
+import { TestimonialsSection } from './components/sections/TestimonialsSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { ProjectModal } from './components/modals/ProjectModal';
 import { Footer } from './components/layout/Footer';
@@ -17,6 +19,7 @@ import { scrollToSection, scrollToTop } from './utils/scrollUtils';
 import { ShowcasePage } from './pages/ShowcasePage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { AboutPage } from './pages/AboutPage';
+import { TeamPage } from './pages/TeamPage';
 
 // Admin Area
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
@@ -26,6 +29,11 @@ import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 import { AdminProjectsPage } from './pages/admin/AdminProjectsPage';
 import { AdminProjectFormPage } from './pages/admin/AdminProjectFormPage';
 import { AdminSocialLinksPage } from './pages/admin/AdminSocialLinksPage';
+import { AdminTeamPage } from './pages/admin/AdminTeamPage';
+import { AdminTeamFormPage } from './pages/admin/AdminTeamFormPage';
+import { AdminFoundersPage } from './pages/admin/AdminFoundersPage';
+import { AdminTestimonialsPage } from './pages/admin/AdminTestimonialsPage';
+import { AdminTestimonialFormPage } from './pages/admin/AdminTestimonialFormPage';
 
 // Hash and Anchor Auto-Scroll Handler
 function ScrollToHashHandler() {
@@ -96,7 +104,13 @@ function HomePage() {
           {/* Section 4: Founder's Message & Core Values */}
           <FounderSection />
 
-          {/* Section 5: Direct Lines & Project Inquiry Form */}
+          {/* Section 5: Our Team Preview */}
+          <OurTeamSection />
+
+          {/* Section 6: Client Testimonials */}
+          <TestimonialsSection />
+
+          {/* Section 7: Direct Lines & Project Inquiry Form */}
           <ContactSection />
         </main>
 
@@ -147,6 +161,14 @@ export function App() {
             }
           />
           <Route
+            path="/team"
+            element={
+              <PublicPageWrapper>
+                <TeamPage />
+              </PublicPageWrapper>
+            }
+          />
+          <Route
             path="/showcase"
             element={
               <PublicPageWrapper>
@@ -190,6 +212,13 @@ export function App() {
               <Route path="projects/new" element={<AdminProjectFormPage />} />
               <Route path="projects/edit/:id" element={<AdminProjectFormPage />} />
               <Route path="social-links" element={<AdminSocialLinksPage />} />
+              <Route path="team" element={<AdminTeamPage />} />
+              <Route path="team/new" element={<AdminTeamFormPage />} />
+              <Route path="team/edit/:id" element={<AdminTeamFormPage />} />
+              <Route path="founders" element={<AdminFoundersPage />} />
+              <Route path="testimonials" element={<AdminTestimonialsPage />} />
+              <Route path="testimonials/new" element={<AdminTestimonialFormPage />} />
+              <Route path="testimonials/edit/:id" element={<AdminTestimonialFormPage />} />
             </Route>
           </Route>
         </Routes>

@@ -10,20 +10,35 @@ import {
   ExternalLink,
   Edit3,
   Share2,
+  Users,
+  UserPlus,
+  MessageSquareQuote,
 } from 'lucide-react';
 import type { Project } from '../../types/project';
+import type { TeamMember } from '../../types/team';
+import type { Testimonial } from '../../types/testimonial';
 import { getAllProjects, initProjectDatabase } from '../../services/projectDb';
+import { getAllTeamMembers } from '../../services/teamDb';
+import { getAllTestimonials } from '../../services/testimonialDb';
 
 export const AdminDashboardPage: React.FC = () => {
   const [projects, setProjects] = useState<Project[]>([]);
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
   useEffect(() => {
     async function load() {
       await initProjectDatabase();
-      const all = await getAllProjects();
+      const [all, allTeam, allReviews] = await Promise.all([
+        getAllProjects(),
+        getAllTeamMembers(),
+        getAllTestimonials(),
+      ]);
       setProjects(all);
+      setTeamMembers(allTeam);
+      setTestimonials(allReviews);
       setLoading(false);
     }
     load();
@@ -208,6 +223,70 @@ export const AdminDashboardPage: React.FC = () => {
             </table>
           </div>
         )}
+      </div>
+
+      {/* Our Team Management Overview */}
+      <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="space-y-1 max-w-xl">
+          <div className="flex items-center gap-2">
+            <Users className="w-4 h-4 text-indigo-600" />
+            <h3 className="text-sm font-bold font-display text-slate-900">
+              Our Team Directory ({loading ? '...' : teamMembers.length} Members)
+            </h3>
+          </div>
+          <p className="text-xs font-mono text-slate-500">
+            Add or update team member cards (photo, role, bio, email) displayed on the Homepage Our Team section and dedicated /team page.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            onClick={() => navigate('/admin/team')}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-mono text-xs font-bold transition-all cursor-pointer"
+          >
+            <Users className="w-4 h-4" />
+            <span>Manage Team</span>
+          </button>
+          <button
+            onClick={() => navigate('/admin/team/new')}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-mono text-xs font-bold hover:bg-indigo-500 transition-all shadow-md cursor-pointer"
+          >
+            <UserPlus className="w-4 h-4" />
+            <span>Add Team Member</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Client Testimonials Overview */}
+      <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="space-y-1 max-w-xl">
+          <div className="flex items-center gap-2">
+            <MessageSquareQuote className="w-4 h-4 text-sky-600" />
+            <h3 className="text-sm font-bold font-display text-slate-900">
+              Client Testimonials ({loading ? '...' : testimonials.length} Reviews)
+            </h3>
+          </div>
+          <p className="text-xs font-mono text-slate-500">
+            Add and manage client testimonials shown in the auto-fading Testimonials section after Our Team.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            onClick={() => navigate('/admin/testimonials')}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-mono text-xs font-bold transition-all cursor-pointer"
+          >
+            <MessageSquareQuote className="w-4 h-4" />
+            <span>Manage Reviews</span>
+          </button>
+          <button
+            onClick={() => navigate('/admin/testimonials/new')}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 text-white font-mono text-xs font-bold hover:bg-sky-500 transition-all shadow-md cursor-pointer"
+          >
+            <PlusCircle className="w-4 h-4" />
+            <span>Add Testimonial</span>
+          </button>
+        </div>
       </div>
 
       {/* Social Media & Global Channels Configuration Overview */}

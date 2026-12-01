@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import {
   Phone,
   Mail,
@@ -16,6 +16,15 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleSectionLink = (sectionId: string) => {
+    if (location.pathname !== '/') {
+      navigate(`/#${sectionId}`);
+    } else {
+      scrollToSection(sectionId, 80);
+    }
+  };
 
   return (
     <footer className="relative border-t border-purple-950/50 bg-[#09060E] text-slate-400 pt-16 pb-12 px-4 sm:px-6 lg:px-8 z-10 select-none overflow-hidden">
@@ -91,7 +100,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('capabilities', 80)}
+                  onClick={() => handleSectionLink('capabilities')}
                   className="hover:text-purple-300 transition-colors cursor-pointer"
                 >
                   Services & Capabilities
@@ -100,7 +109,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('showcase', 80)}
+                  onClick={() => handleSectionLink('showcase')}
                   className="hover:text-purple-300 transition-colors cursor-pointer"
                 >
                   Featured Work
@@ -109,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('about', 80)}
+                  onClick={() => handleSectionLink('about')}
                   className="hover:text-purple-300 transition-colors cursor-pointer"
                 >
                   About Studio
@@ -118,10 +127,19 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('founder', 80)}
+                  onClick={() => handleSectionLink('founder')}
                   className="hover:text-purple-300 transition-colors cursor-pointer"
                 >
-                  Founder's Message
+                  Meet Our Founders
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate('/team')}
+                  className="hover:text-purple-300 transition-colors cursor-pointer"
+                >
+                  Our Team
                 </button>
               </li>
               <li>
@@ -129,7 +147,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
                   type="button"
                   onClick={() => {
                     if (onStartProject) onStartProject();
-                    else scrollToSection('contact', 80);
+                    else handleSectionLink('contact');
                   }}
                   className="hover:text-purple-300 transition-colors cursor-pointer text-purple-400 font-bold flex items-center gap-1"
                 >
@@ -149,7 +167,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('capabilities', 80)}
+                  onClick={() => handleSectionLink('capabilities')}
                   className="hover:text-purple-300 transition-colors cursor-pointer"
                 >
                   Business Management
@@ -158,7 +176,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('capabilities', 80)}
+                  onClick={() => handleSectionLink('capabilities')}
                   className="hover:text-purple-300 transition-colors cursor-pointer"
                 >
                   Healthcare Systems
@@ -167,7 +185,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('capabilities', 80)}
+                  onClick={() => handleSectionLink('capabilities')}
                   className="hover:text-purple-300 transition-colors cursor-pointer"
                 >
                   Hotel & Booking OS
@@ -176,7 +194,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('capabilities', 80)}
+                  onClick={() => handleSectionLink('capabilities')}
                   className="hover:text-purple-300 transition-colors cursor-pointer"
                 >
                   Restaurant Cloud POS
@@ -185,7 +203,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('capabilities', 80)}
+                  onClick={() => handleSectionLink('capabilities')}
                   className="hover:text-purple-300 transition-colors cursor-pointer"
                 >
                   Autonomous AI & Automation
@@ -196,15 +214,27 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
         </div>
 
         {/* Bottom Legal & Back to Top Bar */}
-        <div className="pt-8 border-t border-purple-950/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
-          <div>
-            © {new Date().getFullYear()} ADDIMS. All rights reserved.
+        <div className="pt-8 border-t border-purple-950/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+          <div className="flex flex-col items-center sm:items-start gap-2 text-center sm:text-left">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-[11.5px]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                MSME Registered Enterprise
+              </span>
+              <span className="text-slate-600 hidden sm:inline">•</span>
+              <span className="text-slate-300 font-semibold">
+                Udyam Reg. No.: <span className="text-white">UDYAM-UP-47-0066320</span>
+              </span>
+            </div>
+            <div className="text-slate-500">
+              © {new Date().getFullYear()} ADDIMS. All Rights Reserved.
+            </div>
           </div>
 
           <button
             type="button"
             onClick={() => scrollToTop()}
-            className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-purple-500/60 transition-all flex items-center justify-center cursor-pointer shadow-xs"
+            className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-purple-500/60 transition-all flex items-center justify-center cursor-pointer shadow-xs shrink-0"
             title="Back to Top"
           >
             <ArrowUp className="w-4 h-4" />

@@ -133,7 +133,7 @@ export const ContactSection: React.FC = () => {
 
             {/* Direct Phone 2 */}
             <a
-              href="tel:+917275017745"
+              href="tel:+916390496008"
               className="group flex items-center gap-3 p-3 rounded-2xl bg-slate-50/80 border border-slate-200/80 hover:border-orange-300 hover:bg-orange-50/40 transition-all cursor-pointer"
             >
               <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#FF6900] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-xs">
@@ -144,7 +144,7 @@ export const ContactSection: React.FC = () => {
                   Engineering & Strategy
                 </span>
                 <span className="text-xs sm:text-[13px] font-black font-mono text-black group-hover:text-purple-700 transition-colors">
-                  +91 7275017745
+                  +91 6390496008
                 </span>
               </div>
               <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#FF6900] group-hover:translate-x-0.5 transition-all" />
@@ -171,7 +171,7 @@ export const ContactSection: React.FC = () => {
 
             {/* WhatsApp Direct */}
             <a
-              href="https://wa.me/919250710533?text=Hi%20ADDIMS%20team,%20I%20would%20like%20to%20discuss%20a%20project."
+              href="https://wa.me/916390496008?text=Hi%20ADDIMS%20team,%20I%20would%20like%20to%20discuss%20a%20project."
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-3 p-3 rounded-2xl bg-emerald-50/90 border border-emerald-200 hover:border-emerald-300 hover:bg-emerald-100/60 transition-all cursor-pointer"

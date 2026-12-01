@@ -5,6 +5,10 @@ import {
   FolderKanban,
   PlusCircle,
   Share2,
+  Users,
+  UserPlus,
+  Award,
+  MessageSquareQuote,
   Globe,
   LogOut,
   ShieldCheck,
@@ -108,6 +112,75 @@ export const AdminLayout: React.FC = () => {
               <div className="flex items-center gap-3">
                 <Share2 className="w-4 h-4 text-purple-600" />
                 <span>Social Links</span>
+              </div>
+              <ChevronRight className="w-3.5 h-3.5 opacity-50" />
+            </NavLink>
+
+            <NavLink
+              to="/admin/team"
+              end
+              className={({ isActive }) =>
+                `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-mono transition-all ${
+                  isActive
+                    ? 'bg-orange-50 text-[#FF6900] border border-orange-200 font-bold shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                }`
+              }
+            >
+              <div className="flex items-center gap-3">
+                <Users className="w-4 h-4 text-indigo-600" />
+                <span>Our Team</span>
+              </div>
+              <ChevronRight className="w-3.5 h-3.5 opacity-50" />
+            </NavLink>
+
+            <NavLink
+              to="/admin/team/new"
+              className={({ isActive }) =>
+                `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-mono transition-all ${
+                  isActive
+                    ? 'bg-orange-50 text-[#FF6900] border border-orange-200 font-bold shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                }`
+              }
+            >
+              <div className="flex items-center gap-3">
+                <UserPlus className="w-4 h-4 text-teal-600" />
+                <span>Add Team Member</span>
+              </div>
+              <ChevronRight className="w-3.5 h-3.5 opacity-50" />
+            </NavLink>
+
+            <NavLink
+              to="/admin/founders"
+              className={({ isActive }) =>
+                `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-mono transition-all ${
+                  isActive
+                    ? 'bg-orange-50 text-[#FF6900] border border-orange-200 font-bold shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                }`
+              }
+            >
+              <div className="flex items-center gap-3">
+                <Award className="w-4 h-4 text-purple-600" />
+                <span>Founders</span>
+              </div>
+              <ChevronRight className="w-3.5 h-3.5 opacity-50" />
+            </NavLink>
+
+            <NavLink
+              to="/admin/testimonials"
+              className={({ isActive }) =>
+                `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-mono transition-all ${
+                  isActive
+                    ? 'bg-orange-50 text-[#FF6900] border border-orange-200 font-bold shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                }`
+              }
+            >
+              <div className="flex items-center gap-3">
+                <MessageSquareQuote className="w-4 h-4 text-sky-600" />
+                <span>Testimonials</span>
               </div>
               <ChevronRight className="w-3.5 h-3.5 opacity-50" />
             </NavLink>

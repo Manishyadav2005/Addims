@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronDown, ChevronUp, Layers, Sparkles, ArrowRight } from 'lucide-react';
+import { ChevronDown, ChevronUp, Layers, ArrowRight } from 'lucide-react';
 import type { Project } from '../../types/project';
 import { getFeaturedProjects, initProjectDatabase } from '../../services/projectDb';
 
@@ -99,7 +99,7 @@ export const BuiltByAddimsSection: React.FC = () => {
           ))}
         </div>
       ) : featuredProjects.length === 0 ? (
-        <div className="rounded-3xl bg-white/90 border border-dashed border-purple-200/90 p-10 sm:p-12 text-center max-w-lg mx-auto shadow-xs">
+        <div className="rounded-3xl bg-white/90 border border-dashed border-purple-200/90 p-10 sm:p-12 text-center max-w-lg mx-auto shadow-xs mb-10">
           <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 border border-purple-200/60 flex items-center justify-center mx-auto mb-3 shadow-xs">
             <Layers className="w-6 h-6" />
           </div>
@@ -213,19 +213,16 @@ export const BuiltByAddimsSection: React.FC = () => {
         </div>
       )}
 
-      {/* Showcase Explorer Link (Only when projects exist) */}
-      {featuredProjects.length > 0 && (
-        <div className="text-center">
-          <button
-            onClick={() => navigate('/showcase')}
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm font-black font-display uppercase tracking-wider text-white transition-all shadow-[0_4px_20px_rgba(0,0,0,0.15)] hover:shadow-[0_6px_25px_rgba(0,0,0,0.25)] group cursor-pointer"
-          >
-            <Sparkles className="w-4 h-4 text-purple-400 group-hover:rotate-12 transition-transform" />
-            <span>Show More</span>
-            <ArrowRight className="w-4 h-4 text-purple-400 group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
-      )}
+      {/* All Projects Page Link */}
+      <div className="text-center">
+        <button
+          type="button"
+          onClick={() => navigate('/projects')}
+          className="inline-flex items-center justify-center px-8 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm font-black font-display uppercase tracking-wider text-white transition-all shadow-[0_4px_20px_rgba(0,0,0,0.15)] hover:shadow-[0_6px_25px_rgba(0,0,0,0.25)] cursor-pointer"
+        >
+          <span>Explore All Projects</span>
+        </button>
+      </div>
     </section>
   );
 };

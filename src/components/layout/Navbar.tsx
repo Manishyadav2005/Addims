@@ -13,6 +13,7 @@ const NAV_ITEMS = [
   { id: 'capabilities', label: 'Services' },
   { id: 'showcase', label: 'Our Work' },
   { id: 'about', label: 'About' },
+  { id: 'team', label: 'Our Team' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -122,7 +123,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
         {/* Center Glass Dock Navigation Links */}
         <nav className="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-xl shadow-[inset_0_1px_4px_rgba(255,255,255,0.05)]">
           {NAV_ITEMS.map((item) => {
-            const isActive = location.pathname === '/' && activeSection === item.id;
+            const isActive =
+              (location.pathname === '/' && activeSection === item.id) ||
+              (item.id === 'team' && location.pathname === '/team') ||
+              (item.id === 'showcase' &&
+                (location.pathname.startsWith('/showcase') || location.pathname.startsWith('/projects'))) ||
+              (item.id === 'about' && location.pathname === '/about');
             const itemStyle = isActive
               ? 'text-white bg-gradient-to-r from-purple-600/40 via-indigo-600/40 to-cyan-500/30 border border-purple-400/40 shadow-[0_0_15px_rgba(168,85,247,0.35)]'
               : 'text-slate-300 hover:text-white hover:bg-white/[0.07] border border-transparent';
@@ -172,7 +178,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-white/10 px-4 sm:px-8 pt-4 pb-4 mt-3 flex flex-col gap-2 bg-[#080512]/95 backdrop-blur-2xl animate-fadeIn">
           {NAV_ITEMS.map((item) => {
-            const isActive = location.pathname === '/' && activeSection === item.id;
+            const isActive =
+              (location.pathname === '/' && activeSection === item.id) ||
+              (item.id === 'team' && location.pathname === '/team') ||
+              (item.id === 'showcase' &&
+                (location.pathname.startsWith('/showcase') || location.pathname.startsWith('/projects'))) ||
+              (item.id === 'about' && location.pathname === '/about');
             const mobileItemStyle = isActive
               ? 'text-white bg-gradient-to-r from-purple-600/30 to-indigo-600/30 border-purple-500/40 shadow-[0_0_12px_rgba(168,85,247,0.3)]'
               : 'text-slate-300 border-white/5 hover:bg-white/[0.05] hover:text-white';
