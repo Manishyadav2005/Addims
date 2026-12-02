@@ -9,6 +9,7 @@ import {
 import { MSLogo } from '../common/MSLogo';
 import { SocialIcons } from '../common/SocialIcons';
 import { scrollToSection, scrollToTop } from '../../utils/scrollUtils';
+import { trackPhoneClick } from '../../services/analytics';
 
 interface FooterProps {
   onStartProject?: () => void;
@@ -72,6 +73,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
 
               <a
                 href="tel:+919250710533"
+                onClick={() => trackPhoneClick('+919250710533', 'footer')}
                 className="inline-flex items-center gap-2 hover:text-purple-300 transition-colors"
               >
                 <Phone className="w-3.5 h-3.5 text-purple-400" />
@@ -109,7 +111,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleSectionLink('showcase')}
+                  onClick={() => navigate('/projects')}
                   className="hover:text-purple-300 transition-colors cursor-pointer"
                 >
                   Featured Work
@@ -118,7 +120,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleSectionLink('about')}
+                  onClick={() => navigate('/about')}
                   className="hover:text-purple-300 transition-colors cursor-pointer"
                 >
                   About Studio

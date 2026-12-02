@@ -73,7 +73,7 @@ const SOLUTIONS: SolutionCard[] = [
     iconBg: 'bg-emerald-100',
     iconColor: 'text-emerald-600',
     tagBg: 'bg-emerald-50',
-    tagText: 'text-emerald-600',
+    tagText: 'text-emerald-700',
     tagBorder: 'border-emerald-100',
     borderColor: 'border-2 border-emerald-400 hover:border-emerald-600',
     ctaColor: 'text-blue-600 hover:text-blue-700',
@@ -88,7 +88,7 @@ const SOLUTIONS: SolutionCard[] = [
     iconBg: 'bg-sky-100',
     iconColor: 'text-sky-600',
     tagBg: 'bg-sky-50',
-    tagText: 'text-sky-600',
+    tagText: 'text-sky-700',
     tagBorder: 'border-sky-100',
     borderColor: 'border-2 border-sky-400 hover:border-sky-600',
     ctaColor: 'text-blue-600 hover:text-blue-700',
@@ -103,7 +103,7 @@ const SOLUTIONS: SolutionCard[] = [
     iconBg: 'bg-rose-100',
     iconColor: 'text-rose-600',
     tagBg: 'bg-rose-50',
-    tagText: 'text-rose-600',
+    tagText: 'text-rose-700',
     tagBorder: 'border-rose-100',
     borderColor: 'border-2 border-rose-400 hover:border-rose-600',
     ctaColor: 'text-blue-600 hover:text-blue-700',
@@ -163,7 +163,7 @@ const SOLUTIONS: SolutionCard[] = [
     iconBg: 'bg-pink-100',
     iconColor: 'text-pink-600',
     tagBg: 'bg-pink-50',
-    tagText: 'text-pink-600',
+    tagText: 'text-pink-700',
     tagBorder: 'border-pink-100',
     borderColor: 'border-2 border-pink-400 hover:border-pink-600',
     ctaColor: 'text-blue-600 hover:text-blue-700',
@@ -194,7 +194,11 @@ export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({ onSelect
           <div className="relative w-44 sm:w-56 md:w-64 -mb-[3px] sm:-mb-[4px] md:-mb-[5px] z-20 pointer-events-none">
             <img
               src="/assets/sleeping_boy_pure.png"
-              alt="ADDIMS Boy Sleeping"
+              alt="ADDIMS mascot resting above Engineered For Business services heading"
+              width={582}
+              height={243}
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto object-contain filter drop-shadow-[0_3px_8px_rgba(0,0,0,0.25)]"
             />
           </div>

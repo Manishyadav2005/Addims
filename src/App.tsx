@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/layout/Navbar';
@@ -10,34 +10,97 @@ import { FounderSection } from './components/sections/FounderSection';
 import { OurTeamSection } from './components/sections/OurTeamSection';
 import { TestimonialsSection } from './components/sections/TestimonialsSection';
 import { ContactSection } from './components/sections/ContactSection';
-import { ProjectModal } from './components/modals/ProjectModal';
 import { Footer } from './components/layout/Footer';
 import { WhatsAppFloatingButton } from './components/common/WhatsAppFloatingButton';
+import { CookieConsentBanner } from './components/common/CookieConsentBanner';
+import { SeoHead } from './components/common/SeoHead';
+import {
+  ABOUT_SEO,
+  ADMIN_NOINDEX_SEO,
+  HOME_SEO,
+  PROJECTS_SEO,
+  TEAM_SEO,
+} from './seo/seoConfig';
+import { initAnalytics, trackPageView } from './services/analytics';
 import { scrollToSection, scrollToTop } from './utils/scrollUtils';
 
-// Public Pages
-import { ShowcasePage } from './pages/ShowcasePage';
-import { ProjectDetailPage } from './pages/ProjectDetailPage';
-import { AboutPage } from './pages/AboutPage';
-import { TeamPage } from './pages/TeamPage';
+const ProjectModal = lazy(() =>
+  import('./components/modals/ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
 
-// Admin Area
-import { AdminLoginPage } from './pages/admin/AdminLoginPage';
-import { AdminLayout } from './components/admin/AdminLayout';
-import { ProtectedRoute } from './components/admin/ProtectedRoute';
-import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
-import { AdminProjectsPage } from './pages/admin/AdminProjectsPage';
-import { AdminProjectFormPage } from './pages/admin/AdminProjectFormPage';
-import { AdminSocialLinksPage } from './pages/admin/AdminSocialLinksPage';
-import { AdminTeamPage } from './pages/admin/AdminTeamPage';
-import { AdminTeamFormPage } from './pages/admin/AdminTeamFormPage';
-import { AdminFoundersPage } from './pages/admin/AdminFoundersPage';
-import { AdminTestimonialsPage } from './pages/admin/AdminTestimonialsPage';
-import { AdminTestimonialFormPage } from './pages/admin/AdminTestimonialFormPage';
+// Lazy-loaded Public Sub-Pages
+const ShowcasePage = lazy(() =>
+  import('./pages/ShowcasePage').then((m) => ({ default: m.ShowcasePage }))
+);
+const ProjectDetailPage = lazy(() =>
+  import('./pages/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const TeamPage = lazy(() =>
+  import('./pages/TeamPage').then((m) => ({ default: m.TeamPage }))
+);
 
-// Hash and Anchor Auto-Scroll Handler
-function ScrollToHashHandler() {
+// Lazy-loaded Admin Area (excluded from public initial bundle)
+const AdminLoginPage = lazy(() =>
+  import('./pages/admin/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage }))
+);
+const AdminLayout = lazy(() =>
+  import('./components/admin/AdminLayout').then((m) => ({ default: m.AdminLayout }))
+);
+const ProtectedRoute = lazy(() =>
+  import('./components/admin/ProtectedRoute').then((m) => ({ default: m.ProtectedRoute }))
+);
+const AdminDashboardPage = lazy(() =>
+  import('./pages/admin/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage }))
+);
+const AdminProjectsPage = lazy(() =>
+  import('./pages/admin/AdminProjectsPage').then((m) => ({ default: m.AdminProjectsPage }))
+);
+const AdminProjectFormPage = lazy(() =>
+  import('./pages/admin/AdminProjectFormPage').then((m) => ({ default: m.AdminProjectFormPage }))
+);
+const AdminSocialLinksPage = lazy(() =>
+  import('./pages/admin/AdminSocialLinksPage').then((m) => ({ default: m.AdminSocialLinksPage }))
+);
+const AdminTeamPage = lazy(() =>
+  import('./pages/admin/AdminTeamPage').then((m) => ({ default: m.AdminTeamPage }))
+);
+const AdminTeamFormPage = lazy(() =>
+  import('./pages/admin/AdminTeamFormPage').then((m) => ({ default: m.AdminTeamFormPage }))
+);
+const AdminFoundersPage = lazy(() =>
+  import('./pages/admin/AdminFoundersPage').then((m) => ({ default: m.AdminFoundersPage }))
+);
+const AdminTestimonialsPage = lazy(() =>
+  import('./pages/admin/AdminTestimonialsPage').then((m) => ({ default: m.AdminTestimonialsPage }))
+);
+const AdminTestimonialFormPage = lazy(() =>
+  import('./pages/admin/AdminTestimonialFormPage').then((m) => ({
+    default: m.AdminTestimonialFormPage,
+  }))
+);
+
+function RouteLoadingFallback() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center bg-[#F8F7F4] text-slate-700">
+      <div className="w-8 h-8 border-2 border-purple-200 border-t-purple-600 rounded-full animate-spin" />
+    </div>
+  );
+}
+
+// Hash and Anchor Auto-Scroll + Analytics Page View Handler
+function RouteEffectHandler() {
   const location = useLocation();
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  useEffect(() => {
+    trackPageView(`${location.pathname}${location.search}`);
+  }, [location.pathname, location.search]);
 
   useEffect(() => {
     if (location.hash) {
@@ -62,11 +125,13 @@ function HomePage() {
   const navigate = useNavigate();
 
   const handleExploreWork = useCallback(() => {
-    navigate('/showcase');
+    navigate('/projects');
   }, [navigate]);
 
   return (
     <div className="min-h-screen bg-[#F8F7F4] text-slate-900 relative overflow-x-hidden selection:bg-purple-600 selection:text-white">
+      <SeoHead meta={HOME_SEO} />
+
       {/* Navigation Bar */}
       <Navbar onStartProject={() => setIsProjectModalOpen(true)} />
 
@@ -101,7 +166,7 @@ function HomePage() {
             onExploreWork={handleExploreWork}
           />
 
-          {/* Section 4: Founder's Message & Core Values */}
+          {/* Section 4: Meet Our Founders */}
           <FounderSection />
 
           {/* Section 5: Our Team Preview */}
@@ -118,11 +183,15 @@ function HomePage() {
         <Footer onStartProject={() => setIsProjectModalOpen(true)} />
       </div>
 
-      {/* Project Initiation Modal */}
-      <ProjectModal
-        isOpen={isProjectModalOpen}
-        onClose={() => setIsProjectModalOpen(false)}
-      />
+      {/* Project Initiation Modal (lazy loaded when opened) */}
+      {isProjectModalOpen && (
+        <Suspense fallback={null}>
+          <ProjectModal
+            isOpen={isProjectModalOpen}
+            onClose={() => setIsProjectModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
@@ -134,12 +203,18 @@ function PublicPageWrapper({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#F8F7F4] technical-blueprint-grid text-slate-900 relative overflow-x-hidden selection:bg-purple-600 selection:text-white flex flex-col justify-between">
       <Navbar onStartProject={() => setIsProjectModalOpen(true)} />
-      <main className="flex-1 relative z-10">{children}</main>
+      <main className="flex-1 relative z-10">
+        <Suspense fallback={<RouteLoadingFallback />}>{children}</Suspense>
+      </main>
       <Footer onStartProject={() => setIsProjectModalOpen(true)} />
-      <ProjectModal
-        isOpen={isProjectModalOpen}
-        onClose={() => setIsProjectModalOpen(false)}
-      />
+      {isProjectModalOpen && (
+        <Suspense fallback={null}>
+          <ProjectModal
+            isOpen={isProjectModalOpen}
+            onClose={() => setIsProjectModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
@@ -148,7 +223,7 @@ export function App() {
   return (
     <ThemeProvider>
       <BrowserRouter>
-        <ScrollToHashHandler />
+        <RouteEffectHandler />
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<HomePage />} />
@@ -156,6 +231,7 @@ export function App() {
             path="/about"
             element={
               <PublicPageWrapper>
+                <SeoHead meta={ABOUT_SEO} />
                 <AboutPage />
               </PublicPageWrapper>
             }
@@ -164,6 +240,7 @@ export function App() {
             path="/team"
             element={
               <PublicPageWrapper>
+                <SeoHead meta={TEAM_SEO} />
                 <TeamPage />
               </PublicPageWrapper>
             }
@@ -172,6 +249,7 @@ export function App() {
             path="/showcase"
             element={
               <PublicPageWrapper>
+                <SeoHead meta={PROJECTS_SEO} />
                 <ShowcasePage />
               </PublicPageWrapper>
             }
@@ -180,6 +258,7 @@ export function App() {
             path="/projects"
             element={
               <PublicPageWrapper>
+                <SeoHead meta={PROJECTS_SEO} />
                 <ShowcasePage />
               </PublicPageWrapper>
             }
@@ -202,10 +281,25 @@ export function App() {
           />
 
           {/* Admin Login */}
-          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route
+            path="/admin/login"
+            element={
+              <Suspense fallback={<RouteLoadingFallback />}>
+                <SeoHead meta={ADMIN_NOINDEX_SEO} />
+                <AdminLoginPage />
+              </Suspense>
+            }
+          />
 
           {/* Protected Admin Studio */}
-          <Route element={<ProtectedRoute />}>
+          <Route
+            element={
+              <Suspense fallback={<RouteLoadingFallback />}>
+                <SeoHead meta={ADMIN_NOINDEX_SEO} />
+                <ProtectedRoute />
+              </Suspense>
+            }
+          >
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminDashboardPage />} />
               <Route path="projects" element={<AdminProjectsPage />} />
@@ -223,8 +317,9 @@ export function App() {
           </Route>
         </Routes>
 
-        {/* Global Floating Direct WhatsApp Button */}
+        {/* Global Floating Direct Call & WhatsApp Buttons + Optional Privacy Consent */}
         <WhatsAppFloatingButton />
+        <CookieConsentBanner />
       </BrowserRouter>
     </ThemeProvider>
   );

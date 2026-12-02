@@ -11,7 +11,7 @@ import {
   User,
   FileText,
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { trackProjectInquiry } from '../../services/analytics';
 
 interface ProjectModalProps {
   isOpen: boolean;
@@ -63,12 +63,19 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) =
       });
 
       setSubmitted(true);
-      confetti({
-        particleCount: 60,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#7C3AED', '#9333EA', '#A855F7'],
-      });
+      trackProjectInquiry(selectedService);
+      import('canvas-confetti')
+        .then(({ default: confetti }) => {
+          confetti({
+            particleCount: 60,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#7C3AED', '#9333EA', '#A855F7'],
+          });
+        })
+        .catch(() => {
+          // Non-critical visual FX
+        });
 
       setTimeout(() => {
         setSubmitted(false);

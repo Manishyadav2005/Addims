@@ -11,6 +11,11 @@ import {
   MapPin,
   Loader2,
 } from 'lucide-react';
+import {
+  trackContactSubmission,
+  trackPhoneClick,
+  trackWhatsAppClick,
+} from '../../services/analytics';
 
 export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
@@ -46,6 +51,7 @@ export const ContactSection: React.FC = () => {
       const data = await response.json();
 
       if (data.success) {
+        trackContactSubmission(projectType);
         setSubmitted(true);
         setName('');
         setEmail('');
@@ -115,6 +121,7 @@ export const ContactSection: React.FC = () => {
             {/* Direct Phone 1 */}
             <a
               href="tel:+919250710533"
+              onClick={() => trackPhoneClick('+919250710533', 'contact_primary')}
               className="group flex items-center gap-3 p-3 rounded-2xl bg-slate-50/80 border border-slate-200/80 hover:border-purple-300 hover:bg-purple-50/50 transition-all cursor-pointer"
             >
               <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-xs">
@@ -134,6 +141,7 @@ export const ContactSection: React.FC = () => {
             {/* Direct Phone 2 */}
             <a
               href="tel:+916390496008"
+              onClick={() => trackPhoneClick('+916390496008', 'contact_engineering')}
               className="group flex items-center gap-3 p-3 rounded-2xl bg-slate-50/80 border border-slate-200/80 hover:border-orange-300 hover:bg-orange-50/40 transition-all cursor-pointer"
             >
               <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#FF6900] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-xs">
@@ -174,6 +182,7 @@ export const ContactSection: React.FC = () => {
               href="https://wa.me/916390496008?text=Hi%20ADDIMS%20team,%20I%20would%20like%20to%20discuss%20a%20project."
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('contact_section')}
               className="group flex items-center gap-3 p-3 rounded-2xl bg-emerald-50/90 border border-emerald-200 hover:border-emerald-300 hover:bg-emerald-100/60 transition-all cursor-pointer"
             >
               <div className="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -212,7 +221,11 @@ export const ContactSection: React.FC = () => {
               <div className="relative h-full">
                 <img
                   src="/assets/mascot_contact_formal_straight.png"
-                  alt="ADDIMS Mascot"
+                  alt="ADDIMS engineering consultant character beside project inquiry form"
+                  width={387}
+                  height={1296}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-auto object-contain filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.18)]"
                 />
               </div>
@@ -245,10 +258,14 @@ export const ContactSection: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {/* Your Name */}
                   <div>
-                    <label className="text-[10.5px] font-mono text-black uppercase font-black block mb-1">
+                    <label
+                      htmlFor="contact-name"
+                      className="text-[10.5px] font-mono text-black uppercase font-black block mb-1"
+                    >
                       Your Name <span className="text-purple-600">*</span>
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       value={name}
@@ -259,10 +276,14 @@ export const ContactSection: React.FC = () => {
 
                   {/* Phone Number */}
                   <div>
-                    <label className="text-[10.5px] font-mono text-black uppercase font-black block mb-1">
+                    <label
+                      htmlFor="contact-phone"
+                      className="text-[10.5px] font-mono text-black uppercase font-black block mb-1"
+                    >
                       Phone Number <span className="text-purple-600">*</span>
                     </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       required
                       value={phone}
@@ -275,10 +296,14 @@ export const ContactSection: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {/* Email Address (Optional) */}
                   <div>
-                    <label className="text-[10.5px] font-mono text-black uppercase font-black block mb-1">
+                    <label
+                      htmlFor="contact-email"
+                      className="text-[10.5px] font-mono text-black uppercase font-black block mb-1"
+                    >
                       Email Address
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -288,10 +313,14 @@ export const ContactSection: React.FC = () => {
 
                   {/* Project Category */}
                   <div>
-                    <label className="text-[10.5px] font-mono text-black uppercase font-black block mb-1">
+                    <label
+                      htmlFor="contact-solution"
+                      className="text-[10.5px] font-mono text-black uppercase font-black block mb-1"
+                    >
                       Solution Type
                     </label>
                     <select
+                      id="contact-solution"
                       value={projectType}
                       onChange={(e) => setProjectType(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/60 border-2 border-slate-300/90 hover:border-purple-400 text-xs sm:text-[13.5px] font-black text-slate-900 focus:outline-none focus:bg-white focus:border-purple-600 focus:ring-3 focus:ring-purple-100 transition-all cursor-pointer shadow-xs"
@@ -311,10 +340,14 @@ export const ContactSection: React.FC = () => {
 
                 {/* Project Message (Optional) */}
                 <div>
-                  <label className="text-[10.5px] font-mono text-black uppercase font-black block mb-1">
+                  <label
+                    htmlFor="contact-message"
+                    className="text-[10.5px] font-mono text-black uppercase font-black block mb-1"
+                  >
                     Project Scope / Details
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}

@@ -51,7 +51,11 @@ export const BuiltByAddimsSection: React.FC = () => {
           <div className="relative w-48 sm:w-56 md:w-64 lg:w-76 -mb-[3px] sm:-mb-[4px] md:-mb-[5px] lg:-mb-[6px] z-20 pointer-events-none">
             <img
               src="/assets/boy_bottom_clean_pure.png"
-              alt="ADDIMS Boy Resting on Built By ADDIMS"
+              alt="ADDIMS mascot resting above Built By ADDIMS software portfolio heading"
+              width={932}
+              height={519}
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.25)]"
             />
           </div>

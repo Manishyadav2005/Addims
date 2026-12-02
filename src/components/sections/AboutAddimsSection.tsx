@@ -255,7 +255,11 @@ export const AboutAddimsSection: React.FC<AboutAddimsSectionProps> = () => {
           <div className="relative w-24 sm:w-28 md:w-32 lg:w-36 -mb-[2px] sm:-mb-[3px] md:-mb-[3.5px] lg:-mb-[4px] z-20 pointer-events-none">
             <img
               src="/assets/boy_palthi_pure.png"
-              alt="ADDIMS Boy Sitting Cross-Legged on Built With Purpose"
+              alt="ADDIMS mascot sitting above Built With Purpose philosophy heading"
+              width={565}
+              height={970}
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.25)]"
             />
           </div>
@@ -439,9 +443,9 @@ export const AboutAddimsSection: React.FC<AboutAddimsSectionProps> = () => {
                           }`}
                       />
                     </div>
-                    <h5 className="text-xs sm:text-sm font-black font-display text-black mb-1 tracking-tight">
+                    <h4 className="text-xs sm:text-sm font-black font-display text-black mb-1 tracking-tight">
                       {st.name}
-                    </h5>
+                    </h4>
                     <span className="text-[10.5px] font-mono text-black font-black block mb-2">
                       {st.tag}
                     </span>

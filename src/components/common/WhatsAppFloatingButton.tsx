@@ -1,5 +1,6 @@
 import React from 'react';
 import { Phone } from 'lucide-react';
+import { trackPhoneClick, trackWhatsAppClick } from '../../services/analytics';
 
 export const WhatsAppFloatingButton: React.FC = () => {
   const phone = '916390496008';
@@ -11,6 +12,7 @@ export const WhatsAppFloatingButton: React.FC = () => {
       {/* Floating Call Button */}
       <a
         href={`tel:+${phone}`}
+        onClick={() => trackPhoneClick(`+${phone}`, 'floating_call_button')}
         aria-label="Call +91 6390496008"
         title="Call +91 6390496008"
         className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white flex items-center justify-center shadow-[0_4px_16px_rgba(147,51,234,0.4)] hover:shadow-[0_6px_22px_rgba(147,51,234,0.55)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
@@ -23,6 +25,7 @@ export const WhatsAppFloatingButton: React.FC = () => {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackWhatsAppClick('floating_whatsapp_button')}
         aria-label="Chat on WhatsApp"
         title="Chat on WhatsApp"
         className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-[0_4px_16px_rgba(37,211,102,0.4)] hover:shadow-[0_6px_22px_rgba(37,211,102,0.55)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"

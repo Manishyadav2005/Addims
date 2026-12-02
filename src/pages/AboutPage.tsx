@@ -23,7 +23,7 @@ export const AboutPage: React.FC = () => {
 
       <div className="relative z-10 pt-28 pb-12 select-none">
         {/* Navigation Breadcrumb */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
           <button
             onClick={() => navigate('/')}
             className="inline-flex items-center gap-2 text-xs font-mono font-bold text-slate-600 hover:text-purple-700 transition-colors group cursor-pointer"
@@ -31,6 +31,9 @@ export const AboutPage: React.FC = () => {
             <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform text-purple-600" />
             <span>RETURN TO HOME</span>
           </button>
+          <h1 className="sr-only">
+            About ADDIMS — Custom Software Development &amp; Technology Consulting Studio
+          </h1>
         </div>
 
         {/* About Section Core */}

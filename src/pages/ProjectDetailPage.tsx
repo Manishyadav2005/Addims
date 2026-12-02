@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import type { Project } from '../types/project';
 import { getProjectBySlug, getRelatedProjects, initProjectDatabase } from '../services/projectDb';
+import { SeoHead } from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildOrganizationSchema, SITE_URL } from '../seo/seoConfig';
 
 export const ProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -54,17 +56,25 @@ export const ProjectDetailPage: React.FC = () => {
   if (!project) {
     return (
       <div className="min-h-screen bg-[#F8F7F4] flex flex-col items-center justify-center text-slate-900 px-4">
+        <SeoHead
+          meta={{
+            title: 'Project Not Found | ADDIMS',
+            description: 'The requested software project could not be found.',
+            canonicalPath: '/projects',
+            robots: 'noindex, nofollow',
+          }}
+        />
         <div className="p-8 rounded-3xl bg-white border border-purple-100 shadow-md text-center max-w-md">
           <Layers className="w-12 h-12 text-purple-600 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold font-display text-slate-900 mb-2">Project Not Found</h2>
+          <h1 className="text-2xl font-bold font-display text-slate-900 mb-2">Project Not Found</h1>
           <p className="text-slate-600 text-xs font-mono mb-6">
             The requested project does not exist or is currently restricted.
           </p>
           <button
-            onClick={() => navigate('/showcase')}
+            onClick={() => navigate('/projects')}
             className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-xs uppercase tracking-wider hover:opacity-95 transition-all cursor-pointer shadow-sm"
           >
-            Back to Showcase
+            Back to Projects
           </button>
         </div>
       </div>
@@ -73,6 +83,25 @@ export const ProjectDetailPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F8F7F4] text-slate-900 relative selection:bg-purple-600 selection:text-white">
+      <SeoHead
+        meta={{
+          title: `${project.name} — ${project.category} Case Study | ADDIMS`,
+          description: project.shortDescription,
+          canonicalPath: `/projects/${project.slug}`,
+          ogType: 'article',
+          ogImage: project.coverImage?.startsWith('http')
+            ? project.coverImage
+            : `${SITE_URL}/og-addims.png`,
+          jsonLd: [
+            buildOrganizationSchema(),
+            buildBreadcrumbSchema([
+              { name: 'Home', path: '/' },
+              { name: 'Projects', path: '/projects' },
+              { name: project.name, path: `/projects/${project.slug}` },
+            ]),
+          ],
+        }}
+      />
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <div className="absolute top-20 left-1/4 w-[650px] h-[650px] bg-purple-600/5 rounded-full blur-[160px]" />
@@ -82,7 +111,7 @@ export const ProjectDetailPage: React.FC = () => {
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 select-none">
         {/* Back Link */}
         <button
-          onClick={() => navigate('/showcase')}
+          onClick={() => navigate('/projects')}
           className="inline-flex items-center gap-2 text-xs font-mono font-bold text-slate-600 hover:text-purple-700 transition-colors mb-8 group cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-purple-600" />
@@ -291,7 +320,7 @@ export const ProjectDetailPage: React.FC = () => {
               {relatedProjects.map((rel) => (
                 <div
                   key={rel.id}
-                  onClick={() => navigate(`/showcase/${rel.slug}`)}
+                  onClick={() => navigate(`/projects/${rel.slug}`)}
                   className="group rounded-2xl bg-white border border-purple-100 hover:border-purple-300 p-5 cursor-pointer transition-all shadow-sm hover:shadow-md hover:-translate-y-1.5"
                 >
                   <div className="h-36 rounded-xl bg-slate-100 overflow-hidden mb-4 border border-slate-200">
